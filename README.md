@@ -113,6 +113,9 @@ atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
 
 Dokumentasi API (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
 
+Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
+[`docs/postman/`](docs/postman/README.md)
+
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
 | POST | `/api/v1/auth/register` | — | `username`, `email`, `password` |

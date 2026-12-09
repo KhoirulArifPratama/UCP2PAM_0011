@@ -1,0 +1,723 @@
+{
+  "info": {
+    "_postman_id": "8f1c2d40-0011-4a6b-9c7e-ternakkuucp2",
+    "name": "TernakKU - UCP2 PAM 0011",
+    "description": "Kumpulan request dan test koneksi TernakKU sesuai panduan demo.\n\nCakupan:\n- Health check server + database\n- Auth: register, login, login gagal, validasi register\n- Hewan: GET all, CREATE, GET by id, UPDATE, DELETE, GET setelah delete\n- Error handling: 401 tanpa token, 403 token invalid, 400 validasi payload\n\nToken JWT dan id hewan disimpan otomatis sebagai collection variable, jadi request berurutan bisa langsung dijalankan tanpa copy-paste.\n\nBase URL default: http://localhost:3000 (Postman di komputer yang sama dengan backend). Emulator Android memakai http://10.0.2.2:3000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Health Check",
+      "item": [
+        {
+          "name": "Health",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Server berstatus UP', function () {",
+                  "  pm.expect(body.status).to.eql('UP');",
+                  "});",
+                  "",
+                  "pm.test('Database terkoneksi', function () {",
+                  "  pm.expect(body.database).to.eql('Connected');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health",
+            "description": "Memastikan server Express dan koneksi Sequelize ke MySQL hidup."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01 - Auth",
+      "item": [
+        {
+          "name": "Register (akun baru)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Email dan username unik agar register bisa diulang berkali-kali.",
+                  "const stamp = Date.now();",
+                  "pm.collectionVariables.set('regUsername', 'demo' + stamp);",
+                  "pm.collectionVariables.set('regEmail', 'demo.' + stamp + '@example.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Pesan registrasi sesuai', function () {",
+                  "  pm.expect(body.message).to.eql('Registrasi Berhasil');",
+                  "});",
+                  "",
+                  "pm.test('Email yang dikembalikan sama dengan yang didaftarkan', function () {",
+                  "  pm.expect(body.data.email).to.eql(pm.collectionVariables.get('regEmail'));",
+                  "});",
+                  "",
+                  "pm.test('Password tidak ikut dikembalikan', function () {",
+                  "  pm.expect(body.data.password).to.be.undefined;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{regUsername}}\",\n  \"email\": \"{{regEmail}}\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "description": "Mendaftarkan akun baru. Username minimal 3 karakter tanpa spasi, email valid, password minimal 8 karakter."
+          },
+          "response": []
+        },
+        {
+          "name": "Login (akun demo)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Pesan login sesuai', function () {",
+                  "  pm.expect(body.message).to.eql('Login Berhasil');",
+                  "});",
+                  "",
+                  "pm.test('Token JWT diterima', function () {",
+                  "  pm.expect(body.token).to.be.a('string');",
+                  "  pm.expect(body.token.length).to.be.above(20);",
+                  "});",
+                  "",
+                  "pm.test('Data user lengkap', function () {",
+                  "  pm.expect(body.user).to.be.an('object');",
+                  "  pm.expect(body.user.id).to.be.a('string');",
+                  "  pm.expect(body.user.username).to.be.a('string');",
+                  "});",
+                  "",
+                  "// Simpan token untuk seluruh request hewan berikutnya.",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Login memakai akun demo dari environment (default gibran@example.com / password123). Token disimpan otomatis."
+          },
+          "response": []
+        },
+        {
+          "name": "Login (akun hasil register)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Akun hasil register bisa login', function () {",
+                  "  pm.expect(body.message).to.eql('Login Berhasil');",
+                  "  pm.expect(body.token).to.be.a('string');",
+                  "});",
+                  "",
+                  "// Token dari akun baru juga valid untuk endpoint terproteksi.",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{regEmail}}\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Membuktikan akun yang baru didaftarkan dapat langsung login, dan tokennya dipakai untuk request hewan."
+          },
+          "response": []
+        },
+        {
+          "name": "Login gagal (password salah)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401 Unauthorized', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test('Pesan error sesuai', function () {",
+                  "  pm.expect(pm.response.json().message).to.eql('Password salah');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"password-salah-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "description": "Skenario error: password salah harus ditolak dengan 401."
+          },
+          "response": []
+        },
+        {
+          "name": "Register gagal (validasi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Mengembalikan daftar error validasi', function () {",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.errors).to.be.an('array');",
+                  "  pm.expect(body.errors.length).to.be.at.least(3);",
+                  "});",
+                  "",
+                  "pm.test('Error password minimal 8 karakter muncul', function () {",
+                  "  const messages = body.errors.map(function (e) { return e.msg; });",
+                  "  pm.expect(messages).to.include('Password minimal 8 karakter');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ab\",\n  \"email\": \"bukan-email\",\n  \"password\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "description": "Skenario error: username terlalu pendek, email tidak valid, password kurang dari 8 karakter."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Hewan (perlu token)",
+      "item": [
+        {
+          "name": "GET semua hewan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Response sukses', function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('Data berupa array', function () {",
+                  "  pm.expect(body.data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hewan",
+            "description": "Daftar katalog hewan. Endpoint terproteksi: wajib Bearer token."
+          },
+          "response": []
+        },
+        {
+          "name": "POST tambah hewan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Response sukses', function () {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test('Data hewan tersimpan lengkap', function () {",
+                  "  pm.expect(body.data.id).to.be.a('number');",
+                  "  pm.expect(body.data.status).to.eql('tersedia');",
+                  "  pm.expect(body.data.harga).to.eql(17500000);",
+                  "});",
+                  "",
+                  "// Simpan id untuk GET detail, PUT, dan DELETE berikutnya.",
+                  "pm.collectionVariables.set('hewanId', body.data.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sapi Postman {{$timestamp}}\",\n  \"jenis\": \"Sapi\",\n  \"tanggal_lahir\": \"2024-03-15\",\n  \"harga\": 17500000,\n  \"status\": \"tersedia\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/hewan",
+            "description": "Menambah hewan baru. Nama, jenis, dan harga wajib; tanggal_lahir opsional; status tersedia/terjual."
+          },
+          "response": []
+        },
+        {
+          "name": "GET hewan by id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Detail sesuai id yang dibuat', function () {",
+                  "  pm.expect(String(body.data.id)).to.eql(String(pm.collectionVariables.get('hewanId')));",
+                  "});",
+                  "",
+                  "pm.test('Field detail lengkap', function () {",
+                  "  pm.expect(body.data.nama).to.be.a('string');",
+                  "  pm.expect(body.data.jenis).to.be.a('string');",
+                  "  pm.expect(body.data.harga).to.be.a('number');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hewan/{{hewanId}}",
+            "description": "Mengambil detail hewan berdasarkan id hasil POST sebelumnya."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT update hewan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Perubahan tersimpan', function () {",
+                  "  pm.expect(body.data.status).to.eql('terjual');",
+                  "  pm.expect(body.data.harga).to.eql(19900000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Sapi Postman Update {{$timestamp}}\",\n  \"jenis\": \"Sapi\",\n  \"tanggal_lahir\": \"2024-03-15\",\n  \"harga\": 19900000,\n  \"status\": \"terjual\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/hewan/{{hewanId}}",
+            "description": "Mengubah harga dan status hewan (tersedia menjadi terjual)."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE hewan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Pesan hapus sesuai', function () {",
+                  "  pm.expect(pm.response.json().message).to.eql('Data hewan berhasil dihapus');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hewan/{{hewanId}}",
+            "description": "Menghapus hewan hasil POST. Data uji dibersihkan di akhir alur."
+          },
+          "response": []
+        },
+        {
+          "name": "GET hewan terhapus (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404 Not Found', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Pesan tidak ditemukan', function () {",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.message).to.eql('Hewan tidak ditemukan');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hewan/{{hewanId}}",
+            "description": "Membuktikan data benar-benar terhapus: id yang sama menghasilkan 404."
+          },
+          "response": []
+        },
+        {
+          "name": "GET tanpa token (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401 Unauthorized', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test('Pesan token tidak ada', function () {",
+                  "  pm.expect(pm.response.json().message).to.eql('Akses ditolak, token tidak ada');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/hewan",
+            "description": "Skenario error: request tanpa header Authorization harus ditolak 401."
+          },
+          "response": []
+        },
+        {
+          "name": "GET token invalid (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403 Forbidden', function () {",
+                  "  pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test('Pesan token tidak valid', function () {",
+                  "  pm.expect(pm.response.json().message).to.eql('Token tidak valid atau kadaluarsa');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token-palsu",
+                "type": "text"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hewan",
+            "description": "Skenario error: Bearer token palsu harus ditolak 403 (dipakai untuk demo auto logout di aplikasi)."
+          },
+          "response": []
+        },
+        {
+          "name": "POST validasi payload (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400 Bad Request', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test('Error validasi hewan muncul', function () {",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.errors).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Harga harus lebih dari 0', function () {",
+                  "  const messages = body.errors.map(function (e) { return e.msg; });",
+                  "  pm.expect(messages).to.include('Harga harus berupa angka lebih dari 0');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"jenis\": \"\",\n  \"harga\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/v1/hewan",
+            "description": "Skenario error: nama/jenis kosong dan harga 0 harus ditolak 400 oleh express-validator."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "email",
+      "value": "gibran@example.com"
+    },
+    {
+      "key": "password",
+      "value": "password123"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "hewanId",
+      "value": ""
+    },
+    {
+      "key": "regEmail",
+      "value": ""
+    },
+    {
+      "key": "regUsername",
+      "value": ""
+    }
+  ]
+}
