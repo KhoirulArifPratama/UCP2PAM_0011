@@ -1,10 +1,10 @@
 package com.example.ternakku.ui.screens.detail
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,8 +41,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import com.example.ternakku.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -145,14 +150,17 @@ fun DetailScreen(
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(88.dp)
+                                        .size(96.dp)
                                         .background(
                                             color = MaterialTheme.colorScheme.primaryContainer,
                                             shape = CircleShape
                                         ),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Text(text = "🐄", fontSize = 42.sp)
+                                    Text(
+                                        text = emojiUntukJenis(hewan.jenis),
+                                        fontSize = 46.sp
+                                    )
                                 }
                                 Spacer(Modifier.height(12.dp))
                                 Text(
@@ -283,5 +291,20 @@ fun DetailScreen(
                 }
             }
         )
+    }
+}
+
+private fun emojiUntukJenis(jenis: String): String {
+    val value = jenis.lowercase()
+    return when {
+        value.contains("sapi") -> "🐄"
+        value.contains("kambing") -> "🐐"
+        value.contains("domba") -> "🐑"
+        value.contains("ayam") -> "🐔"
+        value.contains("bebek") -> "🦆"
+        value.contains("kuda") -> "🐴"
+        value.contains("kerbau") -> "🐃"
+        value.contains("babi") -> "🐖"
+        else -> "🐾"
     }
 }

@@ -1,6 +1,6 @@
 package com.example.ternakku.ui.screens.katalog
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,14 +14,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
@@ -44,12 +42,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
 import com.example.ternakku.data.model.Hewan
 import com.example.ternakku.di.ServiceLocator
 import com.example.ternakku.di.viewModelFactory
@@ -103,9 +104,6 @@ fun KatalogScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { viewModel.load() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Muat ulang")
-                    }
                     IconButton(onClick = { showLogoutDialog = true }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ExitToApp,
@@ -271,23 +269,9 @@ private fun HewanCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primaryContainer,
-                        shape = CircleShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(text = emojiUntukJenis(hewan.jenis), fontSize = 26.sp)
-            }
-
-            Spacer(Modifier.size(12.dp))
-
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = hewan.nama,
@@ -315,20 +299,5 @@ private fun HewanCard(
             Spacer(Modifier.size(8.dp))
             StatusBadge(isTersedia = hewan.isTersedia)
         }
-    }
-}
-
-private fun emojiUntukJenis(jenis: String): String {
-    val value = jenis.lowercase()
-    return when {
-        value.contains("sapi") -> "🐄"
-        value.contains("kambing") -> "🐐"
-        value.contains("domba") -> "🐑"
-        value.contains("ayam") -> "🐔"
-        value.contains("bebek") -> "🦆"
-        value.contains("kuda") -> "🐴"
-        value.contains("kerbau") -> "🐃"
-        value.contains("babi") -> "🐖"
-        else -> "🐾"
     }
 }

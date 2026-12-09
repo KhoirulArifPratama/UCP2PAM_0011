@@ -40,8 +40,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.di.ServiceLocator
 import com.example.ternakku.di.viewModelFactory
 import com.example.ternakku.ui.components.ErrorBanner
+import com.example.ternakku.ui.components.NoticeBanner
 import com.example.ternakku.ui.components.PrimaryButton
 import com.example.ternakku.ui.util.Validators
+import com.example.ternakku.ui.util.rememberLocalNetworkPermission
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +57,7 @@ fun RegisterScreen(
     )
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val localNetwork = rememberLocalNetworkPermission()
 
     var username by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
@@ -66,9 +69,17 @@ fun RegisterScreen(
     var emailError by rememberSaveable { mutableStateOf<String?>(null) }
     var passwordError by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmationError by rememberSaveable { mutableStateOf<String?>(null) }
+    var permissionDenied by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(uiState.success) {
         if (uiState.success != null) onRegisterSuccess()
+    }
+
+    fun requestPermissionThenRegister() {
+        localNetwork.request { granted ->
+            permissionDenied = !granted
+            if (granted) viewModel.register(username, email, password)
+        }
     }
 
     fun submit() {
@@ -89,7 +100,13 @@ fun RegisterScreen(
             confirmationValidation
         ).all { it == null }
 
-        if (valid) viewModel.register(username, email, password)
+        if (!valid) return
+
+        if (localNetwork.isRequired && !localNetwork.isGranted) {
+            requestPermissionThenRegister()
+        } else {
+            viewModel.register(username, email, password)
+        }
     }
 
     Scaffold(
@@ -125,6 +142,24 @@ fun RegisterScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                if (localNetwork.isRequired && !localNetwork.isGranted) {
+                    NoticeBanner(
+                        message = if (permissionDenied) {
+                            "Izin akses jaringan lokal ditolak. Buka Pengaturan aplikasi lalu " +
+                                "izinkan akses jaringan lokal agar pendaftaran bisa diproses server."
+                        } else {
+                            "Android membutuhkan izin akses jaringan lokal agar TernakKU " +
+                                "bisa menghubungi server."
+                        },
+                        actionLabel = "Izinkan",
+                        onAction = {
+                            localNetwork.request { granted -> permissionDenied = !granted }
+                        },
+                        secondaryActionLabel = "Pengaturan",
+                        onSecondaryAction = { localNetwork.openSettings() }
+                    )
+                }
 
                 if (uiState.error != null) {
                     ErrorBanner(message = uiState.error.orEmpty())

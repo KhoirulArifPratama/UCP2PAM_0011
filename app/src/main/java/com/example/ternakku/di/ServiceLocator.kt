@@ -16,6 +16,8 @@ object ServiceLocator {
 
     private lateinit var appContext: Context
 
+    // TokenManager hanya menyimpan application context, jadi bukan memory leak.
+    @Suppress("StaticFieldLeak")
     lateinit var tokenManager: TokenManager
         private set
 
