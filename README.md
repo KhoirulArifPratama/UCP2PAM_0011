@@ -4,7 +4,7 @@
 
 
 
-# TernakKU â€” Aplikasi Mobile Manajemen Peternakan
+# TernakKU Aplikasi Mobile Manajemen Peternakan
 
 UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 â€” ekosistem manajemen peternakan
 **TernakKU** yang menghubungkan aplikasi Android (Kotlin + Jetpack Compose)
@@ -121,37 +121,37 @@ Dokumentasi API resmi (Postman): <https://documenter.getpostman.com/view/4130300
 
 Dokumentasi API saya (Postman): 
 
-Post Register
+## Post Register
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/92a7671e-fc76-49b8-a1b4-75579d21fc06" />
 
-Post Login
+## Post Login
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/9bffab65-a056-4088-a60e-6e6b08b0e0c1" />
 
-Post Hewan
+## Post Hewan
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/7df7db6e-16d2-4787-ae61-6d2ec3ad163c" />
 
-Put Hewan
+## Put Hewan
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/afffc6c7-aee4-4b1f-88ac-0c434d163197" />
 
-Get Hewan By ID
+## Get Hewan By ID
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/29d46ec4-8467-4a16-9d0f-8e72c246e351" />
 
-Delete Hewan
+## Delete Hewan
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/1e84d4d0-f781-4140-9f3d-8a6e662d9dcd" />
 
-Get All 
+## bGet All 
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/572df4a8-9508-42b1-b1fc-23ebc7e31f28" />
 
 
 
-Tabel Endpoint
+### Tabel Endpoint
 
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
