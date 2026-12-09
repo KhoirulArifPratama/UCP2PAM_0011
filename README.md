@@ -145,6 +145,9 @@ Get All
 
 
 
+
+
+
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
 | POST | `/api/v1/auth/register` | — | `username`, `email`, `password` |
