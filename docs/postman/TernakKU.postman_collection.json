@@ -112,7 +112,7 @@
           "response": []
         },
         {
-          "name": "Login (akun demo)",
+          "name": "Login (akun demo) - PAKAI INI",
           "event": [
             {
               "listen": "test",
@@ -218,7 +218,7 @@
           "response": []
         },
         {
-          "name": "Login gagal (password salah)",
+          "name": "Login gagal (sengaja 401 - BUKAN demo)",
           "event": [
             {
               "listen": "test",
@@ -721,3 +721,4 @@
     }
   ]
 }
+

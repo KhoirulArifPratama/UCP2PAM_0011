@@ -5,49 +5,49 @@ desktop**, bukan tab web Postman (Cloud Agent tidak bisa mengakses `localhost`).
 
 ## Sebelum tampil
 
-- [ ] MySQL dan backend hidup: `http://localhost:3000/health` → `UP` / `Connected`.
+- [ ] MySQL dan backend hidup: `http://localhost:3000/health` â†’ `UP` / `Connected`.
 - [ ] Postman desktop terbuka dan sudah login akunmu.
 - [ ] Import `TernakKU.postman_collection.json` + `TernakKU.postman_environment.json`.
 - [ ] Pilih environment **TernakKU Local** (kanan atas).
 - [ ] Akun demo `gibran@example.com` / `password123` ada di database.
-- [ ] Kalau memakai Postman web, ganti agent kanan bawah: **Cloud Agent → Desktop**.
+- [ ] Kalau memakai Postman web, ganti agent kanan bawah: **Cloud Agent â†’ Desktop**.
 
 ## Alur klik manual (urutan demo)
 
 Buka collection **TernakKU - UCP2 PAM 0011**.
 
-1. **00 - Health Check → Health → Send**
+1. **00 - Health Check â†’ Health â†’ Send**
    Tunjukkan `status: UP`, `database: Connected`. Ini bukti server + MySQL jalan.
 
-2. **01 - Auth → Login (akun demo) → Send**
+2. **01 - Auth â†’ Login (akun demo) â†’ Send**
    Tunjukkan response `Login Berhasil`, `token` JWT, dan `user`.
    Jelaskan: token disimpan otomatis ke variable `token`.
 
-3. **02 - Hewan → GET semua hewan → Send**
+3. **02 - Hewan â†’ GET semua hewan â†’ Send**
    Tunjukkan header `Authorization: Bearer {{token}}` sudah terisi otomatis.
    Ini endpoint terproteksi; tanpa token akan 401.
 
-4. **POST tambah hewan → Send**
+4. **POST tambah hewan â†’ Send**
    Tunjukkan `201 Created` dan `data.id`. Jelaskan validasi nama/jenis/harga.
 
-5. **GET hewan by id → Send**
+5. **GET hewan by id â†’ Send**
    Tunjukkan detail hewan yang baru dibuat (id terisi otomatis dari langkah 4).
 
-6. **PUT update hewan → Send**
+6. **PUT update hewan â†’ Send**
    Tunjukkan `harga` dan `status` berubah menjadi `terjual`.
 
-7. **DELETE hewan → Send**
+7. **DELETE hewan â†’ Send**
    Tunjukkan pesan `Data hewan berhasil dihapus`.
 
-8. **GET hewan terhapus (404) → Send**
-   Tunjukkan `404` — membuktikan data benar-benar terhapus.
+8. **GET hewan terhapus (404) â†’ Send**
+   Tunjukkan `404` â€” membuktikan data benar-benar terhapus.
 
-9. **GET tanpa token (401) → Send`, lalu **GET token invalid (403) → Send**
+9. **GET tanpa token (401) â†’ Send`, lalu **GET token invalid (403) â†’ Send**
    Tunjukkan penanganan keamanan; di aplikasi kondisi 401/403 memicu auto logout.
 
 ## Bukti cepat semua test lulus
 
-Klik collection → **Run** → **Run TernakKU - UCP2 PAM 0011**.
+Klik collection â†’ **Run** â†’ **Run TernakKU - UCP2 PAM 0011**.
 Hasil yang diharapkan: **15 request, 40 assertion, 0 failed**.
 
 Alternatif terminal (kalau Postman bermasalah saat demo):
@@ -74,3 +74,4 @@ npx newman run docs/postman/TernakKU.postman_collection.json -e docs/postman/Ter
 > saya tunjukkan alur lengkap health check, login, CRUD hewan, sampai penanganan
 > error 401/403/400. Semua request punya assertion otomatis, jadi hasilnya
 > terukur: 15 request dan 40 assertion lulus."
+
