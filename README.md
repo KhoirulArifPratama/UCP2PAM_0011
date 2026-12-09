@@ -145,12 +145,6 @@ Get All
 
 
 
-
-
-
-Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
-[`docs/postman/`](docs/postman/README.md)
-
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
 | POST | `/api/v1/auth/register` | — | `username`, `email`, `password` |
