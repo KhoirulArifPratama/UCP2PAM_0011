@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -44,7 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ternakku.BuildConfig
 import com.example.ternakku.R
 import com.example.ternakku.di.ServiceLocator
 import com.example.ternakku.di.viewModelFactory
@@ -148,98 +146,96 @@ fun LoginScreen(
 
             Spacer(Modifier.height(28.dp))
 
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Text(
-                        text = "Masuk ke akun",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Text(
+                    text = "Masuk ke akun",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold
+                )
 
-                    if (localNetwork.isRequired && !localNetwork.isGranted) {
-                        NoticeBanner(
-                            message = if (permissionDenied) {
-                                "Izin akses jaringan lokal ditolak. Buka Pengaturan aplikasi lalu " +
-                                    "izinkan akses jaringan lokal agar TernakKU bisa terhubung ke server."
-                            } else {
-                                "Android membutuhkan izin akses jaringan lokal agar TernakKU " +
-                                    "bisa menghubungi server di ${BuildConfig.BASE_URL}."
-                            },
-                            actionLabel = "Izinkan",
-                            onAction = {
-                                localNetwork.request { granted -> permissionDenied = !granted }
-                            },
-                            secondaryActionLabel = "Pengaturan",
-                            onSecondaryAction = { localNetwork.openSettings() }
-                        )
-                    }
-
-                    if (errorMessage != null) {
-                        ErrorBanner(message = errorMessage)
-                    }
-
-                    OutlinedTextField(
-                        value = email,
-                        onValueChange = {
-                            email = it
-                            emailError = null
-                            viewModel.clearError()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Email") },
-                        placeholder = { Text("nama@email.com") },
-                        singleLine = true,
-                        isError = emailError != null,
-                        supportingText = emailError?.let { { Text(it) } },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Email,
-                            imeAction = ImeAction.Next
-                        ),
-                        enabled = !isLoading
-                    )
-
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = {
-                            password = it
-                            passwordError = null
-                            viewModel.clearError()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        label = { Text("Password") },
-                        singleLine = true,
-                        isError = passwordError != null,
-                        supportingText = passwordError?.let { { Text(it) } },
-                        visualTransformation = if (passwordVisible) {
-                            VisualTransformation.None
+                if (localNetwork.isRequired && !localNetwork.isGranted) {
+                    NoticeBanner(
+                        message = if (permissionDenied) {
+                            "Izin akses jaringan lokal ditolak. Buka Pengaturan aplikasi lalu " +
+                                "izinkan akses jaringan lokal agar TernakKU bisa terhubung ke server."
                         } else {
-                            PasswordVisualTransformation()
+                            "Android membutuhkan izin akses jaringan lokal agar TernakKU " +
+                                "bisa terhubung ke server."
                         },
-                        trailingIcon = {
-                            TextButton(onClick = { passwordVisible = !passwordVisible }) {
-                                Text(
-                                    text = if (passwordVisible) "Sembunyi" else "Lihat",
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            }
+                        actionLabel = "Izinkan",
+                        onAction = {
+                            localNetwork.request { granted -> permissionDenied = !granted }
                         },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Password,
-                            imeAction = ImeAction.Done
-                        ),
-                        keyboardActions = KeyboardActions(onDone = { submit() }),
-                        enabled = !isLoading
-                    )
-
-                    PrimaryButton(
-                        text = "Masuk",
-                        onClick = { submit() },
-                        loading = isLoading
+                        secondaryActionLabel = "Pengaturan",
+                        onSecondaryAction = { localNetwork.openSettings() }
                     )
                 }
+
+                if (errorMessage != null) {
+                    ErrorBanner(message = errorMessage)
+                }
+
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = {
+                        email = it
+                        emailError = null
+                        viewModel.clearError()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Email") },
+                    placeholder = { Text("nama@email.com") },
+                    singleLine = true,
+                    isError = emailError != null,
+                    supportingText = emailError?.let { { Text(it) } },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
+                    ),
+                    enabled = !isLoading
+                )
+
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = {
+                        password = it
+                        passwordError = null
+                        viewModel.clearError()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Password") },
+                    singleLine = true,
+                    isError = passwordError != null,
+                    supportingText = passwordError?.let { { Text(it) } },
+                    visualTransformation = if (passwordVisible) {
+                        VisualTransformation.None
+                    } else {
+                        PasswordVisualTransformation()
+                    },
+                    trailingIcon = {
+                        TextButton(onClick = { passwordVisible = !passwordVisible }) {
+                            Text(
+                                text = if (passwordVisible) "Sembunyi" else "Lihat",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        }
+                    },
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password,
+                        imeAction = ImeAction.Done
+                    ),
+                    keyboardActions = KeyboardActions(onDone = { submit() }),
+                    enabled = !isLoading
+                )
+
+                PrimaryButton(
+                    text = "Masuk",
+                    onClick = { submit() },
+                    loading = isLoading
+                )
             }
 
             Spacer(Modifier.height(12.dp))
@@ -252,12 +248,6 @@ fun LoginScreen(
             }
 
             Spacer(Modifier.height(8.dp))
-            Text(
-                text = "Server: ${BuildConfig.BASE_URL}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outline,
-                textAlign = TextAlign.Center
-            )
         }
     }
 }

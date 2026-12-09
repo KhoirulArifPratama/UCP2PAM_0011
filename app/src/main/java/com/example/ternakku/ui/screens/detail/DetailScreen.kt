@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -46,9 +45,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ternakku.R
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -83,7 +82,6 @@ fun DetailScreen(
         if (uiState.isDeleted) onDeleted()
     }
 
-    // Kalau hapus gagal, tutup dialog supaya pesan error langsung terlihat.
     LaunchedEffect(uiState.deleteError) {
         if (uiState.deleteError != null) showDeleteDialog = false
     }
@@ -139,8 +137,9 @@ fun DetailScreen(
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                             .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
+                        // Gambar hewan dengan border circle - TANPA emoji
                         ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                             Column(
                                 modifier = Modifier
@@ -148,20 +147,24 @@ fun DetailScreen(
                                     .padding(20.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally
                             ) {
+                                // Kotak gambar dengan border circle - hanya teks identifikasi
                                 Box(
                                     modifier = Modifier
                                         .size(96.dp)
                                         .background(
                                             color = MaterialTheme.colorScheme.primaryContainer,
-                                            shape = CircleShape
+                                            shape = RoundedCornerShape(8.dp)
                                         ),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
-                                        text = emojiUntukJenis(hewan.jenis),
-                                        fontSize = 46.sp
+                                        text = hewan.jenis,
+                                        fontSize = 36.sp,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                 }
+
                                 Spacer(Modifier.height(12.dp))
                                 Text(
                                     text = hewan.nama,
@@ -178,6 +181,7 @@ fun DetailScreen(
                                 Spacer(Modifier.height(10.dp))
                                 StatusBadge(isTersedia = hewan.isTersedia)
                                 Spacer(Modifier.height(14.dp))
+
                                 Surface(
                                     shape = RoundedCornerShape(14.dp),
                                     color = MaterialTheme.colorScheme.primary,
@@ -196,6 +200,7 @@ fun DetailScreen(
                             }
                         }
 
+                        // Detail info di bawah
                         ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp)) {
                                 Text(
@@ -206,10 +211,7 @@ fun DetailScreen(
                                 )
                                 InfoRow(label = "ID Katalog", value = "#${hewan.id}")
                                 HorizontalDivider()
-                                InfoRow(
-                                    label = "Jenis",
-                                    value = hewan.jenis
-                                )
+                                InfoRow(label = "Jenis", value = hewan.jenis)
                                 HorizontalDivider()
                                 InfoRow(
                                     label = "Tanggal Lahir",
@@ -273,38 +275,5 @@ fun DetailScreen(
                 }
             }
         }
-    }
-
-    val namaHewan = (uiState.hewan as? UiState.Success)?.data?.nama.orEmpty()
-
-    if (showDeleteDialog) {
-        ConfirmDialog(
-            title = "Hapus hewan ini?",
-            message = "\"$namaHewan\" akan dihapus permanen dari katalog. Tindakan ini tidak dapat dibatalkan.",
-            confirmLabel = "Hapus",
-            loading = uiState.isDeleting,
-            onConfirm = { viewModel.delete(hewanId) },
-            onDismiss = {
-                if (!uiState.isDeleting) {
-                    showDeleteDialog = false
-                    viewModel.clearDeleteError()
-                }
-            }
-        )
-    }
-}
-
-private fun emojiUntukJenis(jenis: String): String {
-    val value = jenis.lowercase()
-    return when {
-        value.contains("sapi") -> "🐄"
-        value.contains("kambing") -> "🐐"
-        value.contains("domba") -> "🐑"
-        value.contains("ayam") -> "🐔"
-        value.contains("bebek") -> "🦆"
-        value.contains("kuda") -> "🐴"
-        value.contains("kerbau") -> "🐃"
-        value.contains("babi") -> "🐖"
-        else -> "🐾"
     }
 }
