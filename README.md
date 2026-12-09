@@ -111,6 +111,8 @@ Compose BOM 2026.02.01). Tidak ada upgrade AGP/Gradle.
 Base URL emulator: `http://10.0.2.2:3000/` (bisa diubah di `app/build.gradle.kts`
 atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
 
+Dokumentasi API (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
+
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
 | POST | `/api/v1/auth/register` | — | `username`, `email`, `password` |
@@ -136,11 +138,15 @@ kedaluwarsa). Keduanya ditangani `SessionInterceptor` → paksa logout.
 
 ### 5.1 Backend
 
+Kode backend ada di branch `backend` repository ini:
+
 ```bash
-git clone https://github.com/PascalPPshaa/ternak-be.git
-cd ternak-be
+git clone -b backend https://github.com/KhoirulArifPratama/UCP2PAM_0011.git
+cd UCP2PAM_0011
 npm install
 ```
+
+> Sumber awal: <https://github.com/PascalPPshaa/ternak-be.git>
 
 > **Catatan npm 12:** versi npm baru memblokir install script native `bcrypt`.
 > Jika muncul error `Cannot find module ... bcrypt_lib.node`, jalankan:
