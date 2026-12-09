@@ -25,13 +25,14 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -147,42 +148,28 @@ fun KatalogScreen(
                 shape = RoundedCornerShape(16.dp)
             )
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
+            val selectedIndex = if (uiState.filter == KatalogFilter.TERJUAL) 1 else 0
+            val tabLabels = listOf(
+                "Tersedia (${uiState.tersediaItems.size})",
+                "Terjual (${uiState.terjualItems.size})"
+            )
+
+            TabRow(
+                selectedTabIndex = selectedIndex,
+                containerColor = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
             ) {
-                KatalogFilter.entries.forEach { filter ->
-                    FilterChip(
-                        selected = uiState.filter == filter,
-                        onClick = { viewModel.onFilterChange(filter) },
-                        label = { Text(filter.label) }
+                tabLabels.forEachIndexed { index, label ->
+                    Tab(
+                        selected = selectedIndex == index,
+                        onClick = {
+                            viewModel.onFilterChange(
+                                if (index == 0) KatalogFilter.TERSEDIA else KatalogFilter.TERJUAL
+                            )
+                        },
+                        text = { Text(label) }
                     )
                 }
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    text = "Katalog Hewan",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = if (uiState.isFilterActive) {
-                        "${uiState.visibleItems.size} dari ${uiState.totalItems} hewan"
-                    } else {
-                        "${uiState.totalItems} hewan"
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
             }
 
             if (uiState.isRefreshing) {
@@ -205,20 +192,22 @@ fun KatalogScreen(
 
                     is UiState.Success -> {
                         if (uiState.visibleItems.isEmpty()) {
+                            val kategori =
+                                if (uiState.filter == KatalogFilter.TERSEDIA) "tersedia" else "terjual"
                             EmptyState(
                                 icon = Icons.AutoMirrored.Filled.List,
                                 title = if (uiState.isFilterActive) {
                                     "Hewan tidak ditemukan"
                                 } else {
-                                    "Belum ada data hewan"
+                                    "Belum ada hewan $kategori"
                                 },
                                 subtitle = if (uiState.isFilterActive) {
-                                    "Coba kata kunci lain atau reset filter."
+                                    "Coba kata kunci lain atau reset pencarian."
                                 } else {
                                     "Tambahkan hewan pertama Anda ke katalog TernakKU."
                                 },
                                 modifier = Modifier.align(Alignment.Center),
-                                actionLabel = if (uiState.isFilterActive) "Reset Filter" else "Tambah Hewan",
+                                actionLabel = if (uiState.isFilterActive) "Reset Pencarian" else "Tambah Hewan",
                                 onAction = {
                                     if (uiState.isFilterActive) viewModel.resetFilter() else onAddClick()
                                 }
@@ -229,7 +218,7 @@ fun KatalogScreen(
                                 contentPadding = PaddingValues(
                                     start = 16.dp,
                                     end = 16.dp,
-                                    top = 4.dp,
+                                    top = 12.dp,
                                     bottom = 96.dp
                                 ),
                                 verticalArrangement = Arrangement.spacedBy(10.dp)

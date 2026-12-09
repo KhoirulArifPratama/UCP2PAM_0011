@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 enum class KatalogFilter(val label: String) {
-    SEMUA("Semua"),
     TERSEDIA("Tersedia"),
     TERJUAL("Terjual")
 }
@@ -26,35 +25,42 @@ enum class KatalogFilter(val label: String) {
 data class KatalogUiState(
     val content: UiState<List<Hewan>> = UiState.Idle,
     val query: String = "",
-    val filter: KatalogFilter = KatalogFilter.SEMUA,
+    val filter: KatalogFilter = KatalogFilter.TERSEDIA,
     val isRefreshing: Boolean = false,
     val loggedOut: Boolean = false
 ) {
-    /** Search & filter dilakukan di sisi client karena endpoint backend tidak punya query search. */
-    val visibleItems: List<Hewan>
+    /** Hasil pencarian (kata kunci) sebelum dipisah per kategori. */
+    private val itemsByQuery: List<Hewan>
         get() {
             val items = (content as? UiState.Success)?.data ?: return emptyList()
             val keyword = query.trim()
+            if (keyword.isBlank()) return items
             return items.filter { hewan ->
-                val cocokKataKunci = keyword.isBlank() ||
-                    hewan.nama.contains(keyword, ignoreCase = true) ||
+                hewan.nama.contains(keyword, ignoreCase = true) ||
                     hewan.jenis.contains(keyword, ignoreCase = true)
-
-                val cocokFilter = when (filter) {
-                    KatalogFilter.SEMUA -> true
-                    KatalogFilter.TERSEDIA -> hewan.isTersedia
-                    KatalogFilter.TERJUAL -> !hewan.isTersedia
-                }
-
-                cocokKataKunci && cocokFilter
             }
+        }
+
+    /** Daftar hewan tersedia sesuai kata kunci (untuk tab Tersedia). */
+    val tersediaItems: List<Hewan>
+        get() = itemsByQuery.filter { it.isTersedia }
+
+    /** Daftar hewan terjual sesuai kata kunci (untuk tab Terjual). */
+    val terjualItems: List<Hewan>
+        get() = itemsByQuery.filterNot { it.isTersedia }
+
+    /** Daftar yang ditampilkan pada tab yang sedang aktif. */
+    val visibleItems: List<Hewan>
+        get() = when (filter) {
+            KatalogFilter.TERSEDIA -> tersediaItems
+            KatalogFilter.TERJUAL -> terjualItems
         }
 
     val totalItems: Int
         get() = (content as? UiState.Success)?.data?.size ?: 0
 
     val isFilterActive: Boolean
-        get() = query.isNotBlank() || filter != KatalogFilter.SEMUA
+        get() = query.isNotBlank()
 }
 
 class KatalogViewModel(
@@ -105,7 +111,7 @@ class KatalogViewModel(
     }
 
     fun resetFilter() {
-        _uiState.update { it.copy(query = "", filter = KatalogFilter.SEMUA) }
+        _uiState.update { it.copy(query = "") }
     }
 
     fun logout() {
