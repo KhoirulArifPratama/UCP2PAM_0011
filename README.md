@@ -4,6 +4,7 @@
  <img width="300" height="300" alt="Logo TernakKU" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" />
 </div>
 
+UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 — ekosistem manajemen peternakan
 
 **TernakKU** yang menghubungkan aplikasi Android (Kotlin + Jetpack Compose) dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
 
@@ -102,6 +103,13 @@ Versi mengikuti template Android Studio yang dipakai (AGP 9.4.1, Kotlin 2.2.10, 
 ## 4. Endpoint yang dipakai
 
 Base URL emulator: `http://10.0.2.2:3000/` (bisa diubah di `app/build.gradle.kts` atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
+
+Dokumentasi API resmi (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
+
+Dokumentasi API saya (Postman): <https://khoirul-arif-pratama-s-team.docs.buildwithfern.com/>
+
+Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
+[`docs/postman/`](docs/postman/README.md)
 
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
