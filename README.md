@@ -1,5 +1,9 @@
 # TernakKU — Aplikasi Mobile Manajemen Peternakan
 
+<div align="center">
+ <img width="300" height="300" alt="Logo TernakKU" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" />
+</div>
+
 UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 — ekosistem manajemen peternakan
 
 **TernakKU** yang menghubungkan aplikasi Android (Kotlin + Jetpack Compose) dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
@@ -125,6 +129,36 @@ Format response backend:
 
 Error token dari backend: `401` (token tidak ada) dan `403` (token tidak valid / kedaluwarsa). Keduanya ditangani `SessionInterceptor` → paksa logout.
 
+### Screenshot Postman
+
+**Post Register**
+
+<img width="900" alt="Post Register" src="https://github.com/user-attachments/assets/92a7671e-fc76-49b8-a1b4-75579d21fc06" />
+
+**Post Login**
+
+<img width="900" alt="Post Login" src="https://github.com/user-attachments/assets/9bffab65-a056-4088-a60e-6e6b08b0e0c1" />
+
+**Post Hewan**
+
+<img width="900" alt="Post Hewan" src="https://github.com/user-attachments/assets/7df7db6e-16d2-4787-ae61-6d2ec3ad163c" />
+
+**Put Hewan**
+
+<img width="900" alt="Put Hewan" src="https://github.com/user-attachments/assets/afffc6c7-aee4-4b1f-88ac-0c434d163197" />
+
+**Get Hewan By ID**
+
+<img width="900" alt="Get Hewan By ID" src="https://github.com/user-attachments/assets/29d46ec4-8467-4a16-9d0f-8e72c246e351" />
+
+**Delete Hewan**
+
+<img width="900" alt="Delete Hewan" src="https://github.com/user-attachments/assets/1e84d4d0-f781-4140-9f3d-8a6e662d9dcd" />
+
+**Get All**
+
+<img width="900" alt="Get All" src="https://github.com/user-attachments/assets/572df4a8-9508-42b1-b1fc-23ebc7e31f28" />
+
 ---
 
 ## 5. Cara menjalankan
@@ -241,11 +275,3 @@ Panduan presentasi dan daftar pertanyaan penguji: [`docs/PANDUAN_DEMO_DAN_QA.md`
 | Data tidak muncul setelah tambah | Tarik refresh (ikon ✻) atau buka ulang daftar; cek respons backend di Logcat. |
 | `Unable to resolve host` | Emulator tanpa jaringan atau base URL salah. |
 | Error 500 saat simpan tanggal | Pastikan format tanggal `YYYY-MM-DD` (date picker sudah otomatis). |
-
----
-
-## 8. Gambar/logo di atas README
-
-<div align="center">
- <img width="300" height="300" alt="Logo TernakKU" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" />
-</div>
