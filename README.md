@@ -143,10 +143,7 @@ Get All
 
 <img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/572df4a8-9508-42b1-b1fc-23ebc7e31f28" />
 
-
-
-
-
+Tabel Endpoint
 
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
