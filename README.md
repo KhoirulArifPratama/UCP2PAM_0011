@@ -113,7 +113,40 @@ atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
 
 Dokumentasi API resmi (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
 
-Dokumentasi API saya (Postman): <https://khoirul-arif-pratama-s-team.docs.buildwithfern.com/>
+Dokumentasi API saya (Postman): 
+
+Post Register
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/92a7671e-fc76-49b8-a1b4-75579d21fc06" />
+
+Post Login
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/9bffab65-a056-4088-a60e-6e6b08b0e0c1" />
+
+Post Hewan
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/7df7db6e-16d2-4787-ae61-6d2ec3ad163c" />
+
+Put Hewan
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/afffc6c7-aee4-4b1f-88ac-0c434d163197" />
+
+Get Hewan By ID
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/29d46ec4-8467-4a16-9d0f-8e72c246e351" />
+
+Delete Hewan
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/1e84d4d0-f781-4140-9f3d-8a6e662d9dcd" />
+
+Get All 
+
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/572df4a8-9508-42b1-b1fc-23ebc7e31f28" />
+
+
+
+
+
 
 Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
 [`docs/postman/`](docs/postman/README.md)
