@@ -113,6 +113,8 @@ atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
 
 Dokumentasi API (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
 
+Koleksi Postman saya (workspace): <https://khoirularifpratamas-team.postman.co/workspace/Khoirul-Arif-Pratama's-Workspac~d6ed7ae2-1f26-4a9e-87d9-4dead0fc20a6/collection/58203085-0ccf9a26-c28e-4441-805a-68292e868340?action=share&source=copy-link&creator=58203085>
+
 Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
 [`docs/postman/`](docs/postman/README.md)
 

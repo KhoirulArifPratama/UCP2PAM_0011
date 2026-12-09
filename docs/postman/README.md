@@ -8,6 +8,9 @@ koneksi aplikasi ke backend, sesuai alur di `docs/PANDUAN_DEMO_DAN_QA.md`.
 | `TernakKU.postman_collection.json` | 15 request, 40 assertion |
 | `TernakKU.postman_environment.json` | `baseUrl`, akun demo (`email`, `password`) |
 
+Tautan workspace Postman:
+<https://khoirularifpratamas-team.postman.co/workspace/Khoirul-Arif-Pratama's-Workspac~d6ed7ae2-1f26-4a9e-87d9-4dead0fc20a6/collection/58203085-0ccf9a26-c28e-4441-805a-68292e868340?action=share&source=copy-link&creator=58203085>
+
 ## 1. Prasyarat
 
 1. MySQL jalan dan database `ternak` tersedia.
