@@ -1,21 +1,8 @@
-﻿ <div align="center">
- <img width="300" height="300" alt="Gemini_Generated_Image_hueurbhueurbhueu" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" /> 
-</div>
+# TernakKU — Aplikasi Mobile Manajemen Peternakan
 
+UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 — ekosistem manajemen peternakan
 
-
-# TernakKU â€” Aplikasi Mobile Manajemen Peternakan
-
-UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 â€” ekosistem manajemen peternakan
-**TernakKU** yang menghubungkan aplikasi Android (Kotlin + Jetpack Compose)
-dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
-
-| Data | Keterangan |
-| --- | --- |
-| Nama | Khoirul Arif Pratama |
-| NIM | 20240140011 |
-| Kelas | B |
-| Repository | `UCP2PAM_0011` (branch `main` = Android, branch `backend` = API) |
+**TernakKU** yang menghubungkan aplikasi Android (Kotlin + Jetpack Compose) dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
 
 ---
 
@@ -28,15 +15,14 @@ dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
 - **Authorization**: setiap request katalog menyisipkan `Authorization: Bearer <token>`.
 - **Penyimpanan sesi** memakai DataStore Preferences (token + identitas user).
 - **Logout** dengan dialog konfirmasi; token dihapus dan back stack dibersihkan.
-- **Auto logout** ketika backend menolak token (401/403) â€” kembali ke Login dengan pesan.
+- **Auto logout** ketika backend menolak token (401/403) — kembali ke Login dengan pesan.
 
 ### CRUDS Katalog Hewan
-- **Create** â€” form tambah hewan lengkap dengan validasi.
-- **Read** â€” daftar katalog + layar detail (harga, tanggal lahir, status, timestamp).
-- **Update** â€” form edit terisi data lama, status bisa diubah `tersedia`/`terjual`.
-- **Delete** â€” dialog konfirmasi sebelum menghapus.
-- **Search** â€” pencarian real-time berdasarkan nama/jenis (sisi client, karena
-  endpoint backend tidak menyediakan query search) + filter status.
+- **Create** — form tambah hewan lengkap dengan validasi.
+- **Read** — daftar katalog + layar detail (harga, tanggal lahir, status, timestamp).
+- **Update** — form edit terisi data lama, status bisa diubah `tersedia`/`terjual`.
+- **Delete** — dialog konfirmasi sebelum menghapus.
+- **Search** — pencarian real-time berdasarkan nama/jenis (sisi client, karena endpoint backend tidak menyediakan query search) + filter status.
 
 ### Kualitas UI/UX
 - Material 3, tema hijau peternakan, mendukung dark mode.
@@ -50,43 +36,42 @@ dengan RESTful API Node.js/Express + MySQL (Sequelize) yang diamankan JWT.
 
 ```
 app/src/main/java/com/example/ternakku/
-â”œâ”€â”€ MainActivity.kt              // entry point Compose
-â”œâ”€â”€ TernakKuApplication.kt       // inisialisasi ServiceLocator
-â”œâ”€â”€ di/
-â”‚   â”œâ”€â”€ ServiceLocator.kt        // manual dependency injection
-â”‚   â””â”€â”€ ViewModelFactory.kt      // factory ViewModel
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ local/TokenManager.kt    // DataStore: token + user + event sesi berakhir
-â”‚   â”œâ”€â”€ model/                   // model domain (Hewan, Session)
-â”‚   â”œâ”€â”€ remote/
-â”‚   â”‚   â”œâ”€â”€ ApiService.kt        // definisi endpoint Retrofit
-â”‚   â”‚   â”œâ”€â”€ ApiClient.kt         // OkHttp + Retrofit + Gson
-â”‚   â”‚   â”œâ”€â”€ AuthInterceptor.kt   // menyisipkan Bearer token
-â”‚   â”‚   â”œâ”€â”€ SessionInterceptor.kt// deteksi 401/403 -> sesi berakhir
-â”‚   â”‚   â”œâ”€â”€ ApiException.kt      // error handling & pesan ramah pengguna
-â”‚   â”‚   â””â”€â”€ dto/                 // request/response JSON
-â”‚   â””â”€â”€ repository/              // AuthRepository, KatalogRepository
-â””â”€â”€ ui/
-    â”œâ”€â”€ TernakKuApp.kt           // cek sesi -> tentukan start destination
-    â”œâ”€â”€ common/UiState.kt        // sealed interface Idle/Loading/Success/Error
-    â”œâ”€â”€ components/              // komponen reusable
-    â”œâ”€â”€ navigation/              // Routes + AppNavHost (Navigation Compose)
-    â”œâ”€â”€ screens/
-    â”‚   â”œâ”€â”€ login/               // screen + ViewModel
-    â”‚   â”œâ”€â”€ register/
-    â”‚   â”œâ”€â”€ katalog/             // list + search + filter + logout
-    â”‚   â”œâ”€â”€ detail/              // detail + hapus
-    â”‚   â””â”€â”€ form/                // tambah/edit + date picker
-    â”œâ”€â”€ theme/                   // warna, tipografi, tema Material 3
-    â””â”€â”€ util/                    // formatter & validator
+MainActivity.kt              // entry point Compose
+TernakKuApplication.kt       // inisialisasi ServiceLocator
+di/
+ServiceLocator.kt        // manual dependency injection
+ViewModelFactory.kt      // factory ViewModel
+data/
+local/TokenManager.kt    // DataStore: token + user + event sesi berakhir
+model/                   // model domain (Hewan, Session)
+remote/
+ApiService.kt         // definisi endpoint Retrofit
+ApiClient.kt         // OkHttp + Retrofit + Gson
+AuthInterceptor.kt   // menyisipkan Bearer token
+SessionInterceptor.kt// deteksi 401/403 -> sesi berakhir
+ApiException.kt      // error handling & pesan ramah pengguna
+dto/                 // request/response JSON
+repository/              // AuthRepository, KatalogRepository
+ui/
+TernakKuApp.kt           // cek sesi -> tentukan start destination
+common/UiState.kt        // sealed interface Idle/Loading/Success/Error
+components/              // komponen reusable
+navigation/              // Routes + AppNavHost (Navigation Compose)
+screens/
+login/               // screen + ViewModel
+register/
+katalog/             // list + search + filter + logout
+detail/              // detail + hapus
+form/                // tambah/edit + date picker
+theme/                   // warna, tipografi, tema Material 3
+util/                    // formatter & validator
 ```
 
 Alur data:
 
 ```
-Composable â”€â”€eventâ”€â”€â–¶ ViewModel â”€â”€suspendâ”€â”€â–¶ Repository â”€â”€â–¶ Retrofit â”€â”€â–¶ Backend
-    â–²                    â”‚
-    â””â”€â”€StateFlow/UI stateâ”˜
+Composable ←event→ ViewModel ←suspend→ Repository ← Retrofit ← Backend
+    →StateFlow/UI state
 ```
 
 - **View** tidak pernah memanggil API langsung.
@@ -98,8 +83,7 @@ Composable â”€â”€eventâ”€â”€â–¶ ViewModel â”€â”�
 
 ## 3. Teknologi & dependency
 
-Versi mengikuti template Android Studio yang dipakai (AGP 9.4.1, Kotlin 2.2.10,
-Compose BOM 2026.02.01). Tidak ada upgrade AGP/Gradle.
+Versi mengikuti template Android Studio yang dipakai (AGP 9.4.1, Kotlin 2.2.10, Compose BOM 2026.02.01). Tidak ada upgrade AGP/Gradle.
 
 | Kebutuhan | Library |
 | --- | --- |
@@ -114,53 +98,22 @@ Compose BOM 2026.02.01). Tidak ada upgrade AGP/Gradle.
 
 ## 4. Endpoint yang dipakai
 
-Base URL emulator: `http://10.0.2.2:3000/` (bisa diubah di `app/build.gradle.kts`
-atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
+Base URL emulator: `http://10.0.2.2:3000/` (bisa diubah di `app/build.gradle.kts` atau lewat `gradle.properties`: `ternakku.baseUrl=...`).
 
 Dokumentasi API resmi (Postman): <https://documenter.getpostman.com/view/41303003/2sBXqKnedr>
 
-Dokumentasi API saya (Postman): 
+Dokumentasi API saya (Postman): <https://khoirul-arif-pratama-s-team.docs.buildwithfern.com/>
 
-Post Register
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/92a7671e-fc76-49b8-a1b4-75579d21fc06" />
-
-Post Login
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/9bffab65-a056-4088-a60e-6e6b08b0e0c1" />
-
-Post Hewan
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/7df7db6e-16d2-4787-ae61-6d2ec3ad163c" />
-
-Put Hewan
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/afffc6c7-aee4-4b1f-88ac-0c434d163197" />
-
-Get Hewan By ID
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/29d46ec4-8467-4a16-9d0f-8e72c246e351" />
-
-Delete Hewan
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/1e84d4d0-f781-4140-9f3d-8a6e662d9dcd" />
-
-Get All 
-
-<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/572df4a8-9508-42b1-b1fc-23ebc7e31f28" />
-
-
-
-Tabel Endpoint
+Koleksi Postman siap import + test otomatis (15 request, 40 assertion):
+[`docs/postman/`](docs/postman/README.md)
 
 | Method | Endpoint | Auth | Body / Keterangan |
 | --- | --- | --- | --- |
-| POST | `/api/v1/auth/register` | â€” | `username`, `email`, `password` |
-| POST | `/api/v1/auth/login` | â€” | `email`, `password` â†’ `token`, `user` |
+| POST | `/api/v1/auth/register` | — | `username`, `email`, `password` |
+| POST | `/api/v1/auth/login` | — | `email`, `password` → `token`, `user` |
 | GET | `/api/v1/hewan` | Bearer | daftar katalog |
 | GET | `/api/v1/hewan/{id}` | Bearer | detail hewan |
-| POST | `/api/v1/hewan` | Bearer | 
-ama`, `jenis`, `tanggal_lahir`, `harga`, `status` |
+| POST | `/api/v1/hewan` | Bearer | `nama`, `jenis`, `tanggal_lahir`, `harga`, `status` |
 | PUT | `/api/v1/hewan/{id}` | Bearer | field yang sama |
 | DELETE | `/api/v1/hewan/{id}` | Bearer | hapus hewan |
 
@@ -170,8 +123,7 @@ Format response backend:
 { "success": true, "message": "Data berhasil diambil!", "data": [ ... ] }
 ```
 
-Error token dari backend: `401` (token tidak ada) dan `403` (token tidak valid /
-kedaluwarsa). Keduanya ditangani `SessionInterceptor` â†’ paksa logout.
+Error token dari backend: `401` (token tidak ada) dan `403` (token tidak valid / kedaluwarsa). Keduanya ditangani `SessionInterceptor` → paksa logout.
 
 ---
 
@@ -222,7 +174,7 @@ Tabel `Accounts` dan `Hewans` dibuat otomatis oleh `sequelize.sync()`.
 
 1. Buka folder ini di Android Studio.
 2. Pastikan `local.properties` menunjuk SDK yang benar.
-3. Jalankan emulator, lalu **Run â–¶ app**.
+3. Jalankan emulator, lalu **Run ▶ app**.
 4. Backend harus jalan di komputer yang sama (emulator mengakses `10.0.2.2`).
 5. Daftar akun lewat aplikasi, atau login dengan akun yang sudah ada.
 
@@ -235,7 +187,7 @@ Tabel `Accounts` dan `Hewans` dibuat otomatis oleh `sequelize.sync()`.
 > (*Local Network Protection*). Karena backend development diakses lewat
 > `10.0.2.2`, aplikasi meminta izin **akses jaringan lokal** saat login/daftar
 > pertama kali. Jika muncul pesan *timeout*, tap **Izinkan** pada banner di layar
-> login (atau **Pengaturan â†’ Aplikasi â†’ TernakKU â†’ Jaringan lokal**). Izin sudah
+> login (atau **Pengaturan → Aplikasi → TernakKU → Jaringan lokal**). Izin sudah
 > dideklarasikan di `AndroidManifest.xml` dan diminta lewat
 > `ui/util/LocalNetworkPermission.kt`.
 
@@ -250,19 +202,18 @@ gradlew.bat :app:assembleDebug
 
 ## 6. Skenario pengujian (untuk demo)
 
-1. **Tanpa token** â€” buka aplikasi pertama kali â†’ langsung layar Login.
-2. **Registrasi** â€” daftar akun baru â†’ otomatis masuk ke katalog.
-3. **Create** â€” tombol "Tambah Hewan" â†’ isi form â†’ data muncul di katalog.
-4. **Read** â€” buka detail â†’ semua field tampil (format Rupiah & tanggal).
-5. **Search** â€” ketik "sapi" â†’ daftar terfilter; coba juga filter "Terjual".
-6. **Update** â€” edit harga/status dari detail â†’ katalog ikut berubah.
-7. **Delete** â€” hapus dari detail â†’ konfirmasi â†’ data hilang.
-8. **Validasi** â€” kosongkan nama / isi harga 0 â†’ pesan error di field.
-9. **Token invalid** â€” ubah `JWT_SECRET` backend lalu restart & refresh katalog
-   â†’ 403 â†’ otomatis logout ke Login dengan pesan sesi berakhir.
-10. **Backend mati** â€” matikan backend lalu refresh â†’ pesan koneksi + tombol coba lagi.
-11. **Restart aplikasi** â€” token tersimpan â†’ langsung masuk Katalog.
-12. **Logout** â€” dialog konfirmasi â†’ token dihapus â†’ back tidak kembali ke katalog.
+1. **Tanpa token** — buka aplikasi pertama kali — langsung layar Login.
+2. **Registrasi** — daftar akun baru — otomatis masuk ke katalog.
+3. **Create** — tombol "Tambah Hewan" — isi form — data muncul di katalog.
+4. **Read** — buka detail — semua field tampil (format Rupiah & tanggal).
+5. **Search** — ketik "sapi" — daftar terfilter; coba juga filter "Terjual".
+6. **Update** — edit harga/status dari detail — katalog ikut berubah.
+7. **Delete** — hapus dari detail — konfirmasi — data hilang.
+8. **Validasi** — kosongkan nama / isi harga 0 — pesan error di field.
+9. **Token invalid** — ubah `JWT_SECRET` backend lalu restart & refresh katalog — 403 — otomatis logout ke Login dengan pesan sesi berakhir.
+10. **Backend mati** — matikan backend lalu refresh — pesan koneksi + tombol coba lagi.
+11. **Restart aplikasi** — token tersimpan — langsung masuk Katalog.
+12. **Logout** — dialog konfirmasi — token dihapus — back tidak kembali ke katalog.
 
 Panduan presentasi dan daftar pertanyaan penguji: [`docs/PANDUAN_DEMO_DAN_QA.md`](docs/PANDUAN_DEMO_DAN_QA.md).
 
@@ -273,9 +224,7 @@ Panduan presentasi dan daftar pertanyaan penguji: [`docs/PANDUAN_DEMO_DAN_QA.md`
 - Password **tidak pernah** disimpan di aplikasi; hanya JWT yang disimpan (DataStore).
 - Token dikirim sebagai `Authorization: Bearer <token>` oleh `AuthInterceptor`.
 - Endpoint auth dikecualikan dari penyisipan token agar token lama tidak terkirim.
-- Cleartext HTTP hanya diizinkan untuk alamat development (`10.0.2.2`, `localhost`,
-  `127.0.0.1`) melalui 
-etwork_security_config.xml`, bukan untuk semua domain.
+- Cleartext HTTP hanya diizinkan untuk alamat development (`10.0.2.2`, `localhost`, `127.0.0.1`) melalui `network_security_config.xml`, bukan untuk semua domain.
 - Logging HTTP hanya aktif pada `debug` build.
 - 401/403 pada endpoint terproteksi menghapus sesi lokal secara otomatis.
 
@@ -286,11 +235,17 @@ etwork_security_config.xml`, bukan untuk semua domain.
 | Masalah | Solusi |
 | --- | --- |
 | `Failed to connect to /10.0.2.2:3000` | Backend belum jalan / port beda. Cek `http://localhost:3000/health`. |
-| Timeout padahal backend hidup (Android 17) | Izin **akses jaringan lokal** belum diberikan. Tap **Izinkan** di banner login, atau **Pengaturan â†’ Aplikasi â†’ TernakKU â†’ Jaringan lokal**. |
-| `CLEARTEXT communication not permitted` | Base URL memakai IP yang belum didaftarkan di 
-etwork_security_config.xml`. |
+| Timeout padahal backend hidup (Android 17) | Izin **akses jaringan lokal** belum diberikan. Tap **Izinkan** di banner login, atau **Pengaturan → Aplikasi → TernakKU → Jaringan lokal**. |
+| `CLEARTEXT communication not permitted` | Base URL memakai IP yang belum didaftarkan di `network_security_config.xml`. |
 | Login gagal "User tidak ditemukan" | Login memakai **email**, bukan username. |
-| Data tidak muncul setelah tambah | Tarik refresh (ikon âŸ³) atau buka ulang daftar; cek respons backend di Logcat. |
+| Data tidak muncul setelah tambah | Tarik refresh (ikon ✻) atau buka ulang daftar; cek respons backend di Logcat. |
 | `Unable to resolve host` | Emulator tanpa jaringan atau base URL salah. |
 | Error 500 saat simpan tanggal | Pastikan format tanggal `YYYY-MM-DD` (date picker sudah otomatis). |
 
+---
+
+## 8. Gambar/logo di atas README
+
+<div align="center">
+ <img width="300" height="300" alt="Logo TernakKU" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" />
+</div>
