@@ -1,3 +1,7 @@
+ <img width="300" height="300" alt="Gemini_Generated_Image_hueurbhueurbhueu" src="https://github.com/user-attachments/assets/5df49a60-b712-4b43-b01c-eea1c6ad8ffe" />
+
+
+
 # TernakKU — Aplikasi Mobile Manajemen Peternakan
 
 UCP 2 Praktikum Aplikasi Mobile (PAM) 2026 — ekosistem manajemen peternakan
