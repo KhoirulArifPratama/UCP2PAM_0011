@@ -179,6 +179,15 @@ pernah memutuskan sendiri bahwa token valid; aplikasi hanya menyimpan dan
 mengirim token. Kalau token dimodifikasi, backend merespons 403 dan aplikasi
 otomatis logout.
 
+### 21) Kenapa di Android 17 muncul permintaan izin saat login?
+Android 17 (API 37) menerapkan *Local Network Protection*: aplikasi yang
+mengakses alamat jaringan lokal (termasuk `10.0.2.2` saat backend berjalan di
+komputer host) wajib memegang izin `ACCESS_LOCAL_NETWORK`. Izin dideklarasikan
+di `AndroidManifest.xml`, diminta saat runtime lewat `LocalNetworkPermission.kt`,
+dan ada banner "Izinkan"/"Pengaturan" di layar Login & Register. Tanpa izin ini,
+koneksi TCP ke backend akan timeout meskipun backend sehat. Pada emulator/HP
+Android lama (API < 37) izin ini tidak ada dan otomatis dianggap diberikan.
+
 ---
 
 ## 4. Ringkasan audit backend (Fase 1)

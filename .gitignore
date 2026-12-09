@@ -20,3 +20,6 @@ local.properties
 # Dokumen soal (tidak perlu di-commit)
 /Ketentuan UCP 2 PAM 2026 (1).pdf
 /DokumentasiPrompting_0011.pdf
+
+# Log hasil kompilasi lokal
+compile_out.txt

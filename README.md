@@ -142,6 +142,14 @@ cd ternak-be
 npm install
 ```
 
+> **Catatan npm 12:** versi npm baru memblokir install script native `bcrypt`.
+> Jika muncul error `Cannot find module ... bcrypt_lib.node`, jalankan:
+>
+> ```bash
+> npm install-scripts approve bcrypt
+> npm rebuild bcrypt
+> ```
+
 Buat database MySQL bernama `ternak`, lalu sesuaikan `.env`:
 
 ```env
@@ -175,6 +183,14 @@ Tabel `Accounts` dan `Hewans` dibuat otomatis oleh `sequelize.sync()`.
 > `http://192.168.1.10:3000/`) lewat `gradle.properties`:
 > `ternakku.baseUrl=http://192.168.1.10:3000/`, dan tambahkan IP tersebut ke
 > `app/src/main/res/xml/network_security_config.xml`.
+
+> **Android 17 (API 37+):** sistem membatasi akses aplikasi ke jaringan lokal
+> (*Local Network Protection*). Karena backend development diakses lewat
+> `10.0.2.2`, aplikasi meminta izin **akses jaringan lokal** saat login/daftar
+> pertama kali. Jika muncul pesan *timeout*, tap **Izinkan** pada banner di layar
+> login (atau **Pengaturan → Aplikasi → TernakKU → Jaringan lokal**). Izin sudah
+> dideklarasikan di `AndroidManifest.xml` dan diminta lewat
+> `ui/util/LocalNetworkPermission.kt`.
 
 ### 5.3 Build APK
 
@@ -222,6 +238,7 @@ Panduan presentasi dan daftar pertanyaan penguji: [`docs/PANDUAN_DEMO_DAN_QA.md`
 | Masalah | Solusi |
 | --- | --- |
 | `Failed to connect to /10.0.2.2:3000` | Backend belum jalan / port beda. Cek `http://localhost:3000/health`. |
+| Timeout padahal backend hidup (Android 17) | Izin **akses jaringan lokal** belum diberikan. Tap **Izinkan** di banner login, atau **Pengaturan → Aplikasi → TernakKU → Jaringan lokal**. |
 | `CLEARTEXT communication not permitted` | Base URL memakai IP yang belum didaftarkan di `network_security_config.xml`. |
 | Login gagal "User tidak ditemukan" | Login memakai **email**, bukan username. |
 | Data tidak muncul setelah tambah | Tarik refresh (ikon ⟳) atau buka ulang daftar; cek respons backend di Logcat. |
